@@ -3,10 +3,11 @@ import { MessageService } from '../../services/message-service.service';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { InvoiceService } from '../../../services/Invoice/invoice.service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-success-sale-modal',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './success-sale-modal.component.html',
   styleUrl: './success-sale-modal.component.css'
 })
@@ -27,6 +28,9 @@ export class SuccessSaleModalComponent implements OnInit {
   quantities: any;
   numeroFactura: any;
   discountPercentage: number = 0;
+  isInstallmentSale = false;
+  initialPayment = 0;
+  installmentCount = 0;
 
   constructor(private messageService: MessageService, 
     private router: Router, 
@@ -39,6 +43,9 @@ export class SuccessSaleModalComponent implements OnInit {
       this.items = data.items;
       this.numeroFactura = data.numeroFactura;
       this.discountPercentage = data.discountPercentage;
+      this.isInstallmentSale = data.isInstallmentSale ?? false;
+      this.initialPayment = data.initialPayment ?? 0;
+      this.installmentCount = data.installmentCount ?? 0;
     }
   messageModal: string = '';
   proccessKey: string = '';
@@ -62,7 +69,10 @@ export class SuccessSaleModalComponent implements OnInit {
       numInvoice: this.numeroFactura,
       items: this.items,
       sendEmail: false,
-      discountPercentage: this.discountPercentage 
+      discountPercentage: this.discountPercentage,
+      isInstallmentSale: this.isInstallmentSale,
+      initialPayment: this.initialPayment,
+      installmentCount: this.installmentCount
       }).subscribe((blob: Blob) => {
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');

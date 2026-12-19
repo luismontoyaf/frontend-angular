@@ -16,6 +16,10 @@
           Se ha enviado la factura al correo electrónico <span class="font-bold">{{userEmail}}</span>.
           ¿Desea descargar la factura?
         </h3>
+        <p *ngIf="isInstallmentSale" class="mb-4 text-sm text-sky-900">
+          Venta financiada en {{installmentCount}} cuotas mensuales. Abono inicial:
+          {{initialPayment | currency:'COP':'symbol-narrow':'1.0-2'}}.
+        </p>
         <button (click)="downloadPDF()" type="button" class="py-2.5 px-5 ms-3 text-sm font-medium text-white focus:outline-none bg-sky-900 rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-100">Descargar</button>
         <button (click)="closeModal()" type="button" class="py-2.5 px-5 ms-3 text-sm font-medium text-gray-900 focus:outline-none bg-white rounded-lg border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-100">Cerrar</button>
       </div>

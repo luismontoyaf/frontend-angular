@@ -201,6 +201,33 @@
   font-weight: 400;
 }
 
+.configuration-form-grid .configuration-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.9rem;
+  border: 1px solid #dcebf5;
+  border-radius: 0.7rem;
+  background: #f8fcff;
+}
+
+.configuration-toggle input {
+  width: 1rem;
+  min-height: 1rem;
+  margin-top: 0.15rem;
+  accent-color: #1769aa;
+}
+
+.configuration-toggle span {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.configuration-toggle strong {
+  color: #29485e;
+  font-size: 0.82rem;
+}
+
 .form-wide {
   grid-column: 1 / -1;
 }

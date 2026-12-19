@@ -57,7 +57,8 @@ export default class ConfigurationComponent implements OnInit {
       nit: this.settings.nit,
       email: this.settings.email,
       phone: this.settings.phone,
-      address: this.settings.address
+      address: this.settings.address,
+      installmentPaymentsEnabled: this.settings.installmentPaymentsEnabled
     };
 
     this.companySettingsService.updateSettings(request).subscribe({

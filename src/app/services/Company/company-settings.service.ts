@@ -14,13 +14,14 @@ export interface CompanySettings {
   phone: string;
   address: string;
   subscriptionPlan: CompanyPlan;
+  installmentPaymentsEnabled: boolean;
   upgradeRequestStatus: PlanUpgradeRequestStatus | null;
   upgradeRequestedAt: string | null;
 }
 
 export type UpdateCompanySettingsRequest = Pick<
   CompanySettings,
-  'name' | 'nit' | 'email' | 'phone' | 'address'
+  'name' | 'nit' | 'email' | 'phone' | 'address' | 'installmentPaymentsEnabled'
 >;
 
 export interface PlanUpgradeRequest {

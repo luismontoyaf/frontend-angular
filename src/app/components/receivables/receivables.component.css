@@ -1,0 +1,234 @@
+:host {
+  display: block;
+}
+
+.receivables-page {
+  width: min(100%, 1100px);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  color: #17364b;
+}
+
+.receivables-header,
+.receivable-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.receivables-header {
+  margin-bottom: 1.2rem;
+}
+
+.receivables-eyebrow {
+  margin: 0 0 0.3rem;
+  color: #1769aa;
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.receivables-header h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  letter-spacing: -0.04em;
+}
+
+.receivables-header p:last-child,
+.receivable-heading p {
+  margin: 0.35rem 0 0;
+  color: #6b7d8b;
+  font-size: 0.84rem;
+}
+
+.refresh-button,
+.installment-collection button {
+  min-height: 2.45rem;
+  padding: 0.55rem 0.85rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: #1769aa;
+  color: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.refresh-button:disabled,
+.installment-collection button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.receivables-alert,
+.receivables-empty {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.86rem;
+}
+
+.receivables-empty {
+  border: 1px solid #e1eaf0;
+  background: #fff;
+  color: #6b7d8b;
+  text-align: center;
+}
+
+.alert-error {
+  border: 1px solid #f1cfca;
+  background: #fff6f5;
+  color: #9c3126;
+}
+
+.alert-success {
+  border: 1px solid #cce8d7;
+  background: #f1faf4;
+  color: #246b43;
+}
+
+.receivable-card {
+  margin-bottom: 1rem;
+  padding: clamp(1rem, 3vw, 1.35rem);
+  border: 1px solid #e1eaf0;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(25, 52, 73, 0.045);
+}
+
+.receivable-heading h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.receivable-balance {
+  display: grid;
+  gap: 0.25rem;
+  color: #6b7d8b;
+  text-align: right;
+  font-size: 0.75rem;
+}
+
+.receivable-balance strong {
+  color: #9c3126;
+  font-size: 1.2rem;
+}
+
+.sale-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 1rem 0;
+  padding: 0.85rem;
+  border-radius: 0.7rem;
+  background: #f5f9fb;
+}
+
+.sale-summary div {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.sale-summary dt {
+  color: #6b7d8b;
+  font-size: 0.7rem;
+}
+
+.sale-summary dd {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.installment-list {
+  border-top: 1px solid #e8eef2;
+}
+
+.installment-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(280px, 1.3fr);
+  gap: 0.8rem 1rem;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid #e8eef2;
+}
+
+.installment-info {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  color: #6b7d8b;
+  font-size: 0.75rem;
+}
+
+.installment-info strong {
+  color: #29485e;
+  font-size: 0.85rem;
+}
+
+.installment-status {
+  width: fit-content;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: #fff4e5;
+  color: #8d5d16;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.status-partial {
+  background: #e8f4fd;
+  color: #1769aa;
+}
+
+.installment-collection {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.installment-collection label {
+  display: grid;
+  flex: 1 1 110px;
+  gap: 0.25rem;
+  color: #536a7b;
+  font-size: 0.68rem;
+}
+
+.installment-collection input,
+.installment-collection select {
+  width: 100%;
+  min-height: 2.35rem;
+  padding: 0.45rem;
+  border: 1px solid #dce5eb;
+  border-radius: 0.55rem;
+  background: white;
+  color: #29485e;
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+.payment-history {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0 0 0 1rem;
+  color: #718493;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 700px) {
+  .installment-row {
+    grid-template-columns: 1fr;
+  }
+
+  .receivable-heading {
+    flex-direction: column;
+  }
+
+  .receivable-balance {
+    text-align: left;
+  }
+}

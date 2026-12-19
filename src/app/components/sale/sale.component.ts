@@ -13,6 +13,7 @@ import { TitleService } from '../../shared/services/title.service';
 import { AlertService } from '../../services/Alert/alert.service';
 import { firstValueFrom } from 'rxjs';
 import { DisableRowDirective } from "@siemens/ngx-datatable";
+import { SaleService } from '../../services/Sale/sale.service';
 
 @Component({
   selector: 'app-sale',
@@ -48,6 +49,10 @@ export default class SaleComponent implements OnInit{
   proccess: string = '';
   messageError: string = '';
   finalCustomerDocument: string = '';
+  installmentPaymentsEnabled = false;
+  isInstallmentSale = false;
+  initialPayment = 0;
+  installmentCount = 1;
 
   constructor(private sidebarService: SidebarService, 
     private productsService: ProductsService,
@@ -55,7 +60,8 @@ export default class SaleComponent implements OnInit{
     private messageService: MessageService,
     private alertService: AlertService,
     private dialog: MatDialog,
-    private titleService: TitleService
+    private titleService: TitleService,
+    private saleService: SaleService
   ) {
     this.sidebarService.isOpen$.subscribe(open => {
       this.isMenuOpen = open;
@@ -83,6 +89,12 @@ export default class SaleComponent implements OnInit{
     this.setTitle('Facturación de Productos');
 
     await this.GetParameters();
+    try {
+      const feature = await firstValueFrom(this.saleService.getInstallmentsEnabled());
+      this.installmentPaymentsEnabled = feature.enabled;
+    } catch (error) {
+      console.error('Error verificando pagos en cuotas:', error);
+    }
 
     if (this.finalCustomerDocument) {
      this.searchUser(this.finalCustomerDocument); 
@@ -208,6 +220,9 @@ export default class SaleComponent implements OnInit{
     this.getInfoService.getUserInfoByDocument(cedula).subscribe(user => {
       this.user = user; 
       this.userEmail = this.user.correo;
+      if (this.user.numDocumento === this.finalCustomerDocument) {
+        this.isInstallmentSale = false;
+      }
     }
     , error => {
       this.message = 'El cliente no existe en la base de datos. ¿Desea registrarlo?';
@@ -235,6 +250,22 @@ export default class SaleComponent implements OnInit{
       return;
     }
 
+    if (this.isInstallmentSale) {
+      if (!this.installmentPaymentsEnabled || this.user.numDocumento === this.finalCustomerDocument) {
+        this.messageError = 'Los pagos en cuotas requieren un cliente registrado y la opción habilitada.';
+        return;
+      }
+      if (this.initialPayment < 0 || this.initialPayment >= this.totalValue) {
+        this.messageError = 'El abono inicial debe ser menor que el total de la venta.';
+        return;
+      }
+      if (!Number.isInteger(this.installmentCount) || this.installmentCount < 1 || this.installmentCount > 48) {
+        this.messageError = 'Registra entre 1 y 48 cuotas mensuales.';
+        return;
+      }
+    }
+
+    this.messageError = '';
     this.message = '¿Estas seguro de confirmar esta venta?';
       this.setMessage(this.message);
       this.setProccess('openSuccesSaleDialog'); 
@@ -244,6 +275,9 @@ export default class SaleComponent implements OnInit{
           idClient: this.user.id,
           clientDocument: this.user.numDocumento,
           PaymentMethod: this.metodoSeleccionado,
+          isInstallmentSale: this.isInstallmentSale,
+          initialPayment: this.isInstallmentSale ? this.initialPayment : 0,
+          installmentCount: this.isInstallmentSale ? this.installmentCount : 0,
           items: this.addedProducts().map(product => ({
             Id: product.id,
             ProductName: product.nombreProducto,
@@ -253,6 +287,12 @@ export default class SaleComponent implements OnInit{
           discountPercentage: this.discount || 0
         }
     }); 
+  }
+
+  get installmentAmountPreview(): number {
+    if (!this.isInstallmentSale || this.installmentCount < 1) return 0;
+    const balance = this.totalValue - this.initialPayment;
+    return Math.round((balance / this.installmentCount) * 100) / 100;
   }
 
   setMessage(message: string): void {

@@ -85,6 +85,12 @@ export const routes: Routes = [
             loadComponent: () => import('./components/sale/sale.component'),
           },
           {
+            path: 'receivables',
+            canActivate: [authGuardCanActivate, companyAdminGuard],
+            loadComponent: () => import('./components/receivables/receivables.component'),
+            data: { title: 'Cartera pendiente' },
+          },
+          {
             path: 'manageUsers',
             canActivate: [authGuardCanActivate],
             loadComponent: () => import('./components/manage-users/manage-users.component'),

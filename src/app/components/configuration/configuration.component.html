@@ -77,6 +77,16 @@
           <label class="form-wide">Dirección de la empresa
             <input name="address" [(ngModel)]="company.address" required maxlength="500">
           </label>
+          <label class="configuration-toggle form-wide">
+            <input
+              type="checkbox"
+              name="installmentPaymentsEnabled"
+              [(ngModel)]="company.installmentPaymentsEnabled">
+            <span>
+              <strong>Habilitar pagos en varias cuotas</strong>
+              <small>Permite registrar ventas con un abono inicial y cuotas mensuales pendientes.</small>
+            </span>
+          </label>
         </div>
         <div class="configuration-actions">
           <button type="submit" class="configuration-button button-primary" [disabled]="!companyForm.valid || saving">

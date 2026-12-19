@@ -27,6 +27,9 @@ idClient: string = ''; // id del cliente
 PaymentMethod: string = ''; // Método de pago
 items: any[] = []; // Productos añadidos a la venta
 discountPercentage: number = 0;
+isInstallmentSale = false;
+initialPayment = 0;
+installmentCount = 0;
 
 isLoading: boolean = false; // Estado de carga
 
@@ -42,6 +45,9 @@ constructor(private messageService: MessageService,
     this.PaymentMethod = data?.PaymentMethod;
     this.items = data?.items;
     this.discountPercentage = data?.discountPercentage;
+    this.isInstallmentSale = data?.isInstallmentSale ?? false;
+    this.initialPayment = data?.initialPayment ?? 0;
+    this.installmentCount = data?.installmentCount ?? 0;
   }
   messageModal: string = '';
   proccessKey: string = ''; 
@@ -72,7 +78,10 @@ constructor(private messageService: MessageService,
         PaymentMethod: this.PaymentMethod,
         items: this.items,
         sendEmail: true,
-        discountPercentage: this.discountPercentage
+        discountPercentage: this.discountPercentage,
+        isInstallmentSale: this.isInstallmentSale,
+        initialPayment: this.initialPayment,
+        installmentCount: this.installmentCount
       }).subscribe((response: any) => {
         this.isLoading = false;
         this.dialogRef.close();
@@ -91,6 +100,9 @@ constructor(private messageService: MessageService,
             , items: this.items
             , numeroFactura: response.invoiceNumber
             , discountPercentage: this.discountPercentage
+            , isInstallmentSale: this.isInstallmentSale
+            , initialPayment: this.initialPayment
+            , installmentCount: this.installmentCount
           }
         });
       }, (error) => {

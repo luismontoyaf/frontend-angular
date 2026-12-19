@@ -1,0 +1,90 @@
+<main class="receivables-page">
+  <header class="receivables-header">
+    <div>
+      <p class="receivables-eyebrow">Seguimiento de pagos</p>
+      <h1>Cartera pendiente</h1>
+      <p>Consulta saldos y registra abonos a las cuotas mensuales.</p>
+    </div>
+    <button type="button" class="refresh-button" (click)="loadReceivables()" [disabled]="loading">
+      Actualizar
+    </button>
+  </header>
+
+  <div *ngIf="errorMessage" class="receivables-alert alert-error" role="alert">{{ errorMessage }}</div>
+  <div *ngIf="successMessage" class="receivables-alert alert-success" role="status">{{ successMessage }}</div>
+  <div *ngIf="loading" class="receivables-empty">Cargando cartera…</div>
+
+  <section *ngIf="!loading && receivables.length === 0" class="receivables-empty">
+    No hay ventas con saldo pendiente.
+  </section>
+
+  <article
+    *ngFor="let receivable of receivables; trackBy: trackByReceivable"
+    class="receivable-card">
+    <header class="receivable-heading">
+      <div>
+        <h2>{{ receivable.clientName }}</h2>
+        <p>Documento {{ receivable.clientDocument }} · Factura {{ receivable.invoiceNumber || receivable.saleId }}</p>
+        <p>Venta {{ receivable.saleDate | date:'dd/MM/yyyy' }}</p>
+      </div>
+      <div class="receivable-balance">
+        <span>Saldo pendiente</span>
+        <strong>{{ receivable.outstandingBalance | currency:'COP':'symbol-narrow':'1.0-2' }}</strong>
+      </div>
+    </header>
+
+    <dl class="sale-summary">
+      <div><dt>Total venta</dt><dd>{{ receivable.totalAmount | currency:'COP':'symbol-narrow':'1.0-2' }}</dd></div>
+      <div><dt>Abono inicial</dt><dd>{{ receivable.initialPayment | currency:'COP':'symbol-narrow':'1.0-2' }}</dd></div>
+      <div><dt>Medio del abono</dt><dd>{{ receivable.initialPayment > 0 ? receivable.initialPaymentMethod : 'No aplica' }}</dd></div>
+    </dl>
+
+    <div class="installment-list">
+      <section
+        *ngFor="let installment of receivable.installments; trackBy: trackByInstallment"
+        class="installment-row">
+        <div class="installment-info">
+          <strong>Cuota {{ installment.installmentNumber }}</strong>
+          <span>Vence {{ installment.dueDate | date:'dd/MM/yyyy' }}</span>
+          <span>{{ installment.paidAmount | currency:'COP':'symbol-narrow':'1.0-2' }} abonado de
+            {{ installment.amount | currency:'COP':'symbol-narrow':'1.0-2' }}</span>
+          <span class="installment-status" [class.status-partial]="installment.status === 'partial'">
+            {{ installment.status === 'partial' ? 'Abono parcial' : 'Pendiente' }}
+          </span>
+        </div>
+        <div class="installment-collection" *ngIf="installment.balance > 0">
+          <label>
+            Valor a registrar
+            <input
+              type="number"
+              [name]="'amount-' + installment.id"
+              [(ngModel)]="paymentAmounts[installment.id]"
+              min="0.01"
+              [max]="installment.balance"
+              step="0.01">
+          </label>
+          <label>
+            Medio de pago
+            <select [name]="'method-' + installment.id" [(ngModel)]="paymentMethods[installment.id]">
+              <option value="Efectivo">Efectivo</option>
+              <option value="Tarjeta">Tarjeta</option>
+              <option value="Transferencia">Transferencia</option>
+            </select>
+          </label>
+          <button
+            type="button"
+            (click)="recordPayment(installment)"
+            [disabled]="savingInstallmentId === installment.id">
+            {{ savingInstallmentId === installment.id ? 'Guardando…' : 'Registrar pago' }}
+          </button>
+        </div>
+        <ul class="payment-history" *ngIf="installment.payments.length">
+          <li *ngFor="let payment of installment.payments">
+            {{ payment.paidAt | date:'dd/MM/yyyy HH:mm' }} · {{ payment.paymentMethod }} ·
+            {{ payment.amount | currency:'COP':'symbol-narrow':'1.0-2' }}
+          </li>
+        </ul>
+      </section>
+    </div>
+  </article>
+</main>
