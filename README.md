@@ -44,6 +44,14 @@ To execute unit tests with the [Karma](https://karma-runner.github.io) test runn
 ng test
 ```
 
+## Session inactivity timeout
+
+The inactivity timeout is read from the database through the existing
+`/info/getParameter` endpoint using the parameter name
+`TIEMPO_INACTIVIDAD_MINUTOS`. Store a positive number of minutes as its value.
+If the parameter is missing, invalid, or the request fails, the frontend keeps
+the 10-minute default. Changes are applied when a session starts or is restored.
+
 ## Running end-to-end tests
 
 For end-to-end (e2e) testing, run:

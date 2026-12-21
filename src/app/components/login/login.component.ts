@@ -167,8 +167,7 @@ export class LoginComponent implements OnInit{
         sessionStorage.setItem('token', response.token); // Almacenar el token
         sessionStorage.setItem('refreshToken', response.refreshToken);
 
-        this.authService.startTokenMonitor();
-        this.authService.initInactivityMonitor();
+        this.authService.initInactivityMonitor(true);
 
         // Redirigir al componente Home
         this.router.navigate([`/${tenant}/dashboard/home`]);
